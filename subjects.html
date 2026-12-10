@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Расписание группы ПО 01</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Расписание группы ПО 01</h1>
+    </header>
+
+    <main>
+        <p><a href="/">← На главную</a></p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>День</th>
+                    <th>Урок</th>
+                    <th>Предмет</th>
+                </tr>
+            </thead>
+            <tbody id="schedule-body">
+                <tr><td colspan="3">Загрузка расписания...</td></tr>
+            </tbody>
+        </table>
+    </main>
+
+    <script>
+        const dayNames = {
+            1: "Понедельник",
+            2: "Вторник",
+            3: "Среда",
+            4: "Четверг",
+            5: "Пятница"
+        };
+
+        const body = document.getElementById("schedule-body");
+
+        async function loadSchedule() {
+            try {
+                const response = await fetch("/api/schedule");
+                if (!response.ok) throw new Error();
+
+                const lessons = await response.json();
+                body.replaceChildren();
+
+                if (lessons.length === 0) {
+                    const row = document.createElement("tr");
+                    const cell = document.createElement("td");
+                    cell.colSpan = 3;
+                    cell.textContent = "Расписание пока не заполнено";
+                    row.appendChild(cell);
+                    body.appendChild(row);
+                    return;
+                }
+
+                for (const lesson of lessons) {
+                    const row = document.createElement("tr");
+
+                    for (const value of [
+                        dayNames[lesson.weekday],
+                        lesson.lesson_number,
+                        lesson.subject
+                    ]) {
+                        const cell = document.createElement("td");
+                        cell.textContent = value;
+                        row.appendChild(cell);
+                    }
+
+                    body.appendChild(row);
+                }
+            } catch {
+                body.replaceChildren();
+                const row = document.createElement("tr");
+                const cell = document.createElement("td");
+                cell.colSpan = 3;
+                cell.textContent = "Не удалось загрузить расписание";
+                row.appendChild(cell);
+                body.appendChild(row);
+            }
+        }
+
+        loadSchedule();
+    </script>
+</body>
+</html>

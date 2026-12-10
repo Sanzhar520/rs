@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Мои оценки</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Мои оценки</h1>
+    </header>
+
+    <main>
+        <p><a href="/">← На главную</a></p>
+
+        <section class="card">
+            <h2 id="student-name">Загрузка студента...</h2>
+            <p id="student-group"></p>
+
+            <label for="subject-filter">Фильтр по предмету:</label>
+
+            <select id="subject-filter">
+                <option value="">Все предметы</option>
+            </select>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Ученик</th>
+                        <th>Предмет</th>
+                        <th>Оценка</th>
+                        <th>Дата</th>
+                    </tr>
+                </thead>
+
+                <tbody id="grades-body">
+                    <tr>
+                        <td colspan="5">Загрузка оценок...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script>
+        const body = document.getElementById("grades-body");
+        const subjectFilter = document.getElementById("subject-filter");
+
+        async function loadStudent() {
+            try {
+                const response = await fetch("/api/current-student");
+
+                if (!response.ok) throw new Error();
+
+                const student = await response.json();
+
+                document.getElementById("student-name").textContent =
+                    student.full_name;
+
+                document.getElementById("student-group").textContent =
+                    "Группа: " + student.group_name;
+
+            } catch {
+                document.getElementById("student-name").textContent =
+                    "Не удалось загрузить студента";
+            }
+        }
+
+        async function loadSubjects() {
+            try {
+                const response = await fetch("/api/subjects");
+
+                if (!response.ok) throw new Error();
+
+                const subjects = await response.json();
+
+                for (const subject of subjects) {
+                    const option = document.createElement("option");
+
+                    option.value = subject.id;
+                    option.textContent = subject.name;
+
+                    subjectFilter.appendChild(option);
+                }
+
+            } catch {
+                showMessage("Не удалось загрузить предметы");
+            }
+        }
+
+        async function loadGrades() {
+            try {
+                let url = "/api/grades";
+
+                if (subjectFilter.value) {
+                    url += "?subject_id=" + subjectFilter.value;
+                }
+
+                const response = await fetch(url);
+
+                if (!response.ok) throw new Error();
+
+                const grades = await response.json();
+
+                body.replaceChildren();
+
+                if (grades.length === 0) {
+                    showMessage("Оценок по этому предмету пока нет");
+                    return;
+                }
+
+                for (const grade of grades) {
+                    const row = document.createElement("tr");
+
+                    for (const value of [
+                        grade.id,
+                        grade.student,
+                        grade.subject,
+                        grade.grade,
+                        grade.date
+                    ]) {
+                        const cell = document.createElement("td");
+                        cell.textContent = value ?? "";
+                        row.appendChild(cell);
+                    }
+
+                    body.appendChild(row);
+                }
+
+            } catch {
+                showMessage("Не удалось загрузить оценки");
+            }
+        }
+
+        function showMessage(message) {
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+
+            cell.colSpan = 5;
+            cell.textContent = message;
+
+            row.appendChild(cell);
+            body.replaceChildren(row);
+        }
+
+        subjectFilter.addEventListener("change", loadGrades);
+
+        async function init() {
+            await loadStudent();
+            await loadSubjects();
+            await loadGrades();
+        }
+
+        init();
+    </script>
+</body>
+</html>
