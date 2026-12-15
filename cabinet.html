@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Электронный журнал</h1>
+        <p>Личный кабинет студента</p>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>Мой профиль</h2>
+
+            <p><strong>ФИО:</strong> STUDENT_NAME</p>
+            <p><strong>Группа:</strong> STUDENT_GROUP</p>
+
+            <a href="/grades">Мои оценки</a>
+            <br><br>
+            <a href="/subjects">Расписание</a>
+            <br><br>
+
+            <form action="/logout" method="post">
+                <button type="submit">Выйти из аккаунта</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

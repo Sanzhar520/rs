@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в аккаунт</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Электронный журнал</h1>
+        <p>Вход в личный кабинет</p>
+    </header>
+
+    <main>
+        <section class="card login-card">
+            <h2>Вход</h2>
+
+            <form action="/login" method="post">
+                <label for="username">Логин</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Введите логин"
+                    required
+                >
+
+                <label for="password">Пароль</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Введите пароль"
+                    required
+                >
+
+                <button type="submit">Войти</button>
+            </form>
+
+            <p>Нет аккаунта? <a href="/register">Зарегистрироваться</a></p>
+        </section>
+    </main>
+</body>
+</html>

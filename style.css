@@ -1,69 +1,320 @@
+* {
+    box-sizing: border-box;
+}
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #f4f6fb;
-    color: #333;
+    background-color: #f1f5f9;
+    color: #1e293b;
     margin: 0;
 }
 
 header {
-    background-color: white;
-    color: blue;
+    background-color: #1e3a8a;
+    color: white;
     text-align: center;
     padding: 25px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
 }
 
 main {
-    width: 80%;
-    margin: 30px auto;
+    width: 85%;
+    max-width: 1200px;
+    margin: 35px auto;
 }
 
 .card {
     background-color: white;
-    padding: 20px;
-    margin: 15px 0;
-    border-radius: 10px;
-    box-shadow: 0 3px 10px #ddd;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
 }
 
 h2 {
-    color: red;
+    color: #1e3a8a;
     text-align: center;
+    margin-top: 0;
 }
 
 h3 {
-    color: rgb(210, 105, 30);
+    color: #2563eb;
     text-align: center;
+}
+
+p {
+    line-height: 1.6;
+}
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    color: #1e40af;
+    text-decoration: underline;
+}
+
+button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    margin: 5px;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+input,
+select {
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+    margin: 5px;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 20px;
 }
 
 th {
-    background-color: #2563eb;
+    background-color: #1e3a8a;
     color: white;
-    padding: 14px;
+    padding: 15px;
+    text-align: left;
 }
 
 td {
-    padding: 13px;
-    border-bottom: 1px solid #ddd;
+    padding: 14px;
+    border-bottom: 1px solid #e2e8f0;
 }
 
+tr:hover td {
+    background-color: #f1f5f9;
+}
 
+tr:last-child td {
+    border-bottom: none;
+}
 
 @media (max-width: 600px) {
     main {
-        width: 92%;
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    header {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 22px;
     }
 
     .card {
+        padding: 15px;
         overflow-x: auto;
     }
 
     table {
         min-width: 450px;
     }
+
+    input,
+    select {
+        max-width: 100%;
+    }
+}
+
+
+.schedule-heading {
+    margin: 25px 0;
+}
+
+.schedule-heading h2 {
+    text-align: left;
+    color: #1e3a8a;
+    font-size: 26px;
+    margin-bottom: 5px;
+}
+
+.schedule-heading p {
+    color: #64748b;
+}
+
+.schedule-days {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.day-card {
+    background-color: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.day-card h3 {
+    text-align: left;
+    color: #1e3a8a;
+    font-size: 20px;
+    margin-top: 0;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.day-card table {
+    margin-top: 10px;
+}
+
+.day-card th {
+    background-color: #eff6ff;
+    color: #1e3a8a;
+}
+
+.day-card td {
+    padding: 12px;
+}
+
+.day-card th:first-child,
+.day-card td:first-child {
+    width: 100px;
+    text-align: center;
+}
+
+.empty-message {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    color: #64748b;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .schedule-days {
+        grid-template-columns: 1fr;
+    }
+}
+
+.login-card {
+    max-width: 420px;
+    margin: 50px auto;
+}
+
+.login-card h2 {
+    margin-bottom: 25px;
+}
+
+.login-card form {
+    display: flex;
+    flex-direction: column;
+}
+
+.login-card label {
+    margin: 10px 0 5px;
+    font-weight: bold;
+}
+
+.login-card input {
+    padding: 13px;
+    margin: 0;
+}
+
+.login-card button {
+    margin-top: 20px;
+    padding: 13px;
+}
+
+.top-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-panel {
+    position: absolute;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+
+#menu-toggle {
+    display: none;
+}
+
+.burger {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.burger span {
+    width: 25px;
+    height: 3px;
+    background: white;
+    border-radius: 3px;
+}
+
+.burger-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 40px;
+    width: 190px;
+    background: white;
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    z-index: 10;
+}
+
+.burger-menu a {
+    display: block;
+    padding: 12px;
+    color: #1e3a8a;
+    text-decoration: none;
+}
+
+.burger-menu a:hover {
+    background: #eff6ff;
+}
+
+.burger-menu form button {
+    width: 100%;
+}
+
+#menu-toggle:checked ~ .burger-menu {
+    display: block;
 }

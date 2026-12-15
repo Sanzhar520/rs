@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -15,105 +14,33 @@
         <p><a href="/">Назад на главную</a></p>
 
         <section class="card">
-            <input
-                type="text"
-                id="search-input"
-                placeholder="Введите ФИО студента"
-            >
-            <button onclick="searchStudents()">Поиск</button>
-            <button onclick="loadStudents()">Сбросить</button>
+            <form action="/students" method="get">
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Введите ФИО студента"
+                >
+
+                <button type="submit">Поиск</button>
+                <a href="/students">
+                    <button type="button">Сбросить</button>
+                </a>
+            </form>
         </section>
 
         <table>
             <thead>
                 <tr>
-                    <th>ID</th>
+                    <th>№</th>
                     <th>ФИО</th>
                     <th>Группа</th>
                 </tr>
             </thead>
-            <tbody id="students-body"></tbody>
+
+            <tbody>
+                STUDENTS
+            </tbody>
         </table>
     </main>
-
-    <script>
-        const studentsBody = document.getElementById("students-body");
-        const searchInput = document.getElementById("search-input");
-
-        async function loadStudents() {
-            searchInput.value = "";
-
-            try {
-                const response = await fetch("/api/students");
-
-                if (!response.ok) throw new Error();
-
-                const students = await response.json();
-                displayStudents(students);
-            } catch {
-                showMessage("Не удалось загрузить студентов");
-            }
-        }
-
-        async function searchStudents() {
-            const name = searchInput.value.trim();
-
-            if (!name) {
-                loadStudents();
-                return;
-            }
-
-            try {
-                const response = await fetch(
-                    "/api/students/search?name=" + encodeURIComponent(name)
-                );
-
-                if (!response.ok) throw new Error();
-
-                const students = await response.json();
-                displayStudents(students);
-            } catch {
-                showMessage("Ошибка поиска студентов");
-            }
-        }
-
-        function displayStudents(students) {
-    studentsBody.replaceChildren();
-
-    if (students.length === 0) {
-        showMessage("Студенты не найдены");
-        return;
-    }
-
-    students.forEach((student, index) => {
-        const row = document.createElement("tr");
-
-        for (const value of [
-            index + 1,
-            student.full_name,
-            student.group_name
-        ]) {
-            const cell = document.createElement("td");
-            cell.textContent = value;
-            row.appendChild(cell);
-        }
-
-        studentsBody.appendChild(row);
-    });
-}
-
-        function showMessage(message) {
-            const row = document.createElement("tr");
-            const cell = document.createElement("td");
-
-            cell.colSpan = 3;
-            cell.textContent = message;
-
-            row.appendChild(cell);
-            studentsBody.replaceChildren(row);
-        }
-
-        loadStudents();
-    </script>
 </body>
 </html>
