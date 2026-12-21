@@ -569,10 +569,20 @@ def get_students():
         if connection:
             connection.close()
 
-
 @app.get("/grades", response_class=HTMLResponse)
-def grades_page(request: Request, subject_id: int = None):
+def grades_page(request: Request, subject_id: str = None):
     student_id = request.session.get("student_id")
+
+    if subject_id == "":
+        subject_id = None
+    elif subject_id is not None:
+        try:
+            subject_id = int(subject_id)
+        except ValueError:
+            raise HTTPException(
+                status_code=400,
+                detail="Некорректный ID предмета"
+            )
 
     if not student_id:
         return RedirectResponse(
