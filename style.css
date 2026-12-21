@@ -318,3 +318,10 @@ tr:last-child td {
 #menu-toggle:checked ~ .burger-menu {
     display: block;
 }
+
+.error-message {
+    color: red;
+    text-align: center;
+    margin-top: 10px;
+    font-size: 14px;
+}

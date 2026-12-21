@@ -246,10 +246,17 @@ def login(
         conn.close()
 
     if not account or not password_hash.verify(password, account[1]):
-        raise HTTPException(
-            status_code=401,
-            detail="Неверный логин или пароль"
-        )
+     page = LOGIN_FILE.read_text(encoding="utf-8")
+
+    page = page.replace(
+        "</form>",
+        '<p class="error-message">Неверный логин или пароль</p></form>'
+    )
+
+    return HTMLResponse(
+        content=page,
+        status_code=401
+    )
 
     request.session["student_id"] = account[0]
 
